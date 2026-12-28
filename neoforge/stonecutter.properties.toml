@@ -2,7 +2,7 @@
 mod.id = "mcdrcommandbridge"
 mod.name = "MCDRCommandBridge"
 mod.group = "com.zhanganzhi.mcdrcommandbridge"
-mod.version = "0.1.0"
+mod.version = "1.0.0"
 
 loomx.loom_version = "1.19-SNAPSHOT"
 
