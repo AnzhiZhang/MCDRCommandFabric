@@ -1,8 +1,12 @@
 import json
+import sys
 import tomllib
 from pathlib import Path
 
-with Path("fabric/stonecutter.properties.toml").open("rb") as f:
+if len(sys.argv) != 2:
+    raise SystemExit("usage: stonecutter_matrix.py <component>")
+
+with (Path(sys.argv[1]) / "stonecutter.properties.toml").open("rb") as f:
     data = tomllib.load(f)
 
 version = data["mod"]["version"]
