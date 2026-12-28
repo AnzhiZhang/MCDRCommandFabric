@@ -5,9 +5,16 @@
   "name": "${name}",
   "description": "Register MCDReforged commands in Minecraft",
   "authors": [
-    "Andy Zhang",
-    "czruby"
+    "Andy Zhang"
   ],
+  "contributors": {
+    "czruby": "https://github.com/czruby",
+    "YaoSiQian": "https://github.com/YaoSiQian",
+    "Nesquate": "https://github.com/Nesquate",
+    "Cjsah": "https://github.com/Cjsah",
+    "DreamOfIce": "https://github.com/DreamOfIce",
+    "Pau1am": "https://github.com/Pau1am"
+  },
   "contact": {
     "homepage": "https://modrinth.com/mod/mcdr-command-fabric",
     "sources": "https://github.com/AnzhiZhang/MCDRCommandFabric"
