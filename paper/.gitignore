@@ -1,0 +1,33 @@
+.gradle/
+build/
+!gradle/wrapper/gradle-wrapper.jar
+
+# Eclipse stuff
+.classpath
+.project
+.settings/
+
+# VSCode stuff
+.vscode/
+
+# vim
+.*.sw[a-p]
+
+# IntelliJ
+*.iml
+*.ipr
+*.iws
+.idea/
+out/
+.fleet/
+
+# Linux temp files
+*~
+
+# local test server
+run/
+logs/
+
+# Mac filesystem dust
+.DS_Store
+.DS_Store/
