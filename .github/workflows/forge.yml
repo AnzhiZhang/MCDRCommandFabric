@@ -16,8 +16,7 @@ jobs:
       fail-fast: false
       matrix:
         include:
-          - target: forge-1.20
-            mc: "1.20"
+          - target: "1.20"
             java: 17
             game_versions: |
               1.20
@@ -25,8 +24,7 @@ jobs:
               1.20.2
               1.20.3
               1.20.4
-          - target: forge-1.20.6
-            mc: "1.20.6"
+          - target: "1.20.6"
             java: 21
             game_versions: |
               1.20.6
@@ -69,8 +67,8 @@ jobs:
           curseforge-token: ${{ secrets.CURSEFORGE_TOKEN }}
 
           files: forge/${{ matrix.target }}/build/libs/MCDRCommandBridge-Forge-${{ steps.version.outputs.version }}.jar
-          version: ${{ steps.version.outputs.version }}-${{ matrix.mc }}
-          name: MCDRCommandBridge-${{ steps.version.outputs.version }}-forge-${{ matrix.mc }}
+          version: ${{ steps.version.outputs.version }}-${{ matrix.target }}
+          name: MCDRCommandBridge-${{ steps.version.outputs.version }}-forge-${{ matrix.target }}
           version-type: release
           changelog-file: RELEASE_CHANGELOG.md
 
