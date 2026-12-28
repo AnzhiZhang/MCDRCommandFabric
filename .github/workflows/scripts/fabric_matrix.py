@@ -2,7 +2,7 @@ import json
 import tomllib
 from pathlib import Path
 
-with Path("stonecutter.properties.toml").open("rb") as f:
+with Path("fabric/stonecutter.properties.toml").open("rb") as f:
     data = tomllib.load(f)
 
 version = data["mod"]["version"]
@@ -25,4 +25,5 @@ for target, section in data.items():
         }
     )
 
+print(f"version={version}")
 print("matrix=" + json.dumps({"include": include}))

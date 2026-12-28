@@ -46,8 +46,8 @@
     }
   ],
   "contact": {
-    "homepage": "https://modrinth.com/mod/mcdr-command-fabric",
-    "sources": "https://github.com/AnzhiZhang/MCDRCommandFabric"
+    "homepage": "https://modrinth.com/mod/mcdr-command-bridge",
+    "sources": "https://github.com/AnzhiZhang/MCDRCommandBridge"
   },
   "license": "GPL",
   "icon": "assets/mcdrcommand/icon.png",

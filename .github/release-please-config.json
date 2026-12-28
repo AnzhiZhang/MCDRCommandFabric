@@ -1,11 +1,11 @@
 {
   "$schema": "https://raw.githubusercontent.com/googleapis/release-please/main/schemas/config.json",
   "release-type": "simple",
-  "include-component-in-tag": false,
   "pull-request-title-pattern": "chore${scope}: 🔖 release${component} ${version}",
+  "separate-pull-requests": true,
   "packages": {
-    ".": {
-      "package-name": "mcdrcommand",
+    "fabric": {
+      "package-name": "fabric",
       "extra-files": [
         {
           "type": "toml",

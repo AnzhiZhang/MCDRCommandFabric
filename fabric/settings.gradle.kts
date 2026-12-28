@@ -28,4 +28,4 @@ stonecutter {
     }
 }
 
-rootProject.name = "MCDRCommandFabric"
+rootProject.name = "MCDRCommandBridge"

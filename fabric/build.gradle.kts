@@ -111,7 +111,7 @@ tasks {
     withType<Jar> {
         val name = sc.properties["mod.id"]
         inputs.property("mod_id", name)
-        from("../../LICENSE") { rename { "$it-$name" } }
+        from("../../../LICENSE") { rename { "$it-$name" } }
     }
 
     register<Copy>("buildAndCollect") {

@@ -1,4 +1,5 @@
 name: Release
+
 on:
   push:
     branches:
@@ -13,8 +14,7 @@ jobs:
     runs-on: ubuntu-latest
     name: Release Please
     outputs:
-      release_created: ${{ steps.release-please.outputs.release_created }}
-      tag_name: ${{ steps.release-please.outputs.tag_name }}
+      paths_released: ${{ steps.release-please.outputs.paths_released }}
     steps:
       - name: Release Please
         uses: googleapis/release-please-action@v5
@@ -23,67 +23,10 @@ jobs:
           config-file: .github/release-please-config.json
           manifest-file: .github/.release-please-manifest.json
 
-  prepare:
-    runs-on: ubuntu-latest
-    name: Prepare Versions
+  fabric:
     needs: release-please
-    if: ${{ needs.release-please.outputs.release_created == 'true' }}
-    outputs:
-      matrix: ${{ steps.matrix.outputs.matrix }}
-    steps:
-      - name: Check Out
-        uses: actions/checkout@v6
-
-      - name: Build version matrix
-        id: matrix
-        run: python3 .github/workflows/scripts/release_matrix.py >> "$GITHUB_OUTPUT"
-
-  build:
-    runs-on: ubuntu-latest
-    name: Build and Publish
-    needs: [release-please, prepare]
-    if: ${{ needs.release-please.outputs.release_created == 'true' }}
-    strategy:
-      fail-fast: false
-      matrix: ${{ fromJson(needs.prepare.outputs.matrix) }}
-    steps:
-      - name: Check Out
-        uses: actions/checkout@v6
-
-      - name: Setup Java
-        uses: actions/setup-java@v5
-        with:
-          distribution: temurin
-          java-version: 25
-
-      - name: Build
-        run: |
-          chmod +x ./gradlew
-          ./gradlew :${{ matrix.target }}:buildAndCollect
-
-      - name: Get Release Changelog
-        env:
-          GH_TOKEN: ${{ github.token }}
-        run: |
-          gh release view "${{ needs.release-please.outputs.tag_name }}" \
-            --json body -q .body > RELEASE_CHANGELOG.md
-
-      - name: Publish
-        uses: Kir-Antipov/mc-publish@v3.3
-        with:
-          modrinth-id: kV8qN2Aj
-          modrinth-token: ${{ secrets.MODRINTH_TOKEN }}
-
-          curseforge-id: 811204
-          curseforge-token: ${{ secrets.CURSEFORGE_TOKEN }}
-
-          files: build/libs/${{ matrix.version }}/mcdrcommand-${{ matrix.version }}+${{ matrix.target }}.jar
-          version: ${{ matrix.version }}-${{ matrix.target }}
-          name: MCDRCommand-${{ matrix.version }}-fabric-${{ matrix.target }}
-          version-type: release
-          changelog-file: RELEASE_CHANGELOG.md
-
-          loaders: fabric
-          environment: server
-          game-versions: ${{ matrix.game_versions }}
-          game-version-filter: releases
+    if: contains(needs.release-please.outputs.paths_released, '"fabric"')
+    uses: ./.github/workflows/fabric.yml
+    secrets:
+      MODRINTH_TOKEN: ${{ secrets.MODRINTH_TOKEN }}
+      CURSEFORGE_TOKEN: ${{ secrets.CURSEFORGE_TOKEN }}
