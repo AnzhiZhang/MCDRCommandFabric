@@ -1,14 +1,12 @@
 package com.zhanganzhi.mcdrcommand.fabric;
 
 import java.util.ArrayList;
-import java.util.List;
 import java.util.Map;
-import java.util.Optional;
 
 import com.google.gson.JsonElement;
+import com.google.gson.JsonObject;
 import com.google.gson.JsonParser;
 import com.mojang.brigadier.exceptions.CommandSyntaxException;
-import com.mojang.serialization.JsonOps;
 import com.zhanganzhi.mcdrcommand.fabric.mixin.CommandNodeAccessor;
 import net.minecraft.commands.CommandSourceStack;
 import net.minecraft.network.chat.Component;
@@ -49,15 +47,20 @@ public class RegisterCommandHandler implements Command<CommandSourceStack> {
         String data = Compat.getString(context, "data");
         JsonElement array = JsonParser.parseString(data).getAsJsonObject().get("data");
 
-        Optional<List<Node>> result = Node.CODEC.listOf().parse(JsonOps.INSTANCE, array).result();
-        if (result.isPresent()) {
-            List<Node> nodes = result.get();
-            for (Node node : nodes) {
+        int count = 0;
+        if (array != null && array.isJsonArray()) {
+            for (JsonElement element : array.getAsJsonArray()) {
+                Node node = new Node(element.getAsJsonObject());
                 this.registeredCommands.add(node.getName());
                 dispatcher.register(node.buildRoot());
+                count++;
             }
+        }
+
+        if (count > 0) {
+            final int registeredCount = count;
             context.getSource().sendSuccess(
-                    () -> Component.literal("Registered %s commands".formatted(nodes.size())),
+                    () -> Component.literal("Registered %s commands".formatted(registeredCount)),
                     false
             );
         }

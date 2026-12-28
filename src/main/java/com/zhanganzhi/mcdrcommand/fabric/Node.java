@@ -1,7 +1,11 @@
 package com.zhanganzhi.mcdrcommand.fabric;
 
+import java.util.ArrayList;
 import java.util.List;
 
+import com.google.gson.JsonArray;
+import com.google.gson.JsonElement;
+import com.google.gson.JsonObject;
 import com.mojang.brigadier.Command;
 import com.mojang.brigadier.LiteralMessage;
 import com.mojang.brigadier.builder.ArgumentBuilder;
@@ -10,31 +14,27 @@ import com.mojang.brigadier.builder.LiteralArgumentBuilder;
 import com.mojang.brigadier.context.CommandContext;
 import com.mojang.brigadier.exceptions.CommandSyntaxException;
 import com.mojang.brigadier.exceptions.DynamicCommandExceptionType;
-import com.mojang.serialization.Codec;
-import com.mojang.serialization.codecs.RecordCodecBuilder;
 import net.minecraft.commands.CommandSourceStack;
 import net.minecraft.commands.Commands;
 
 public class Node {
-    public static final Codec<Node> CODEC = Codec.recursive(
-            "Node",
-            self -> RecordCodecBuilder.create(instance -> instance.group(
-                    Codec.STRING.fieldOf("name").forGetter(node -> node.name),
-                    Codec.STRING.fieldOf("type").forGetter(node -> node.type),
-                    self.listOf().optionalFieldOf("children", List.of()).forGetter(node -> node.children)
-            ).apply(instance, Node::new))
-    );
-
     private static final DynamicCommandExceptionType NOT_LITERAL = new DynamicCommandExceptionType(arg -> new LiteralMessage("Invalid type, expected LITERAL but found '" + arg + "'"));
 
     private final String name;
     private final String type;
     private final List<Node> children;
 
-    public Node(String name, String type, List<Node> children) {
-        this.name = name;
-        this.type = type;
-        this.children = children;
+    public Node(JsonObject json) {
+        this.name = json.get("name").getAsString();
+        this.type = json.get("type").getAsString();
+
+        this.children = new ArrayList<>();
+        if (json.has("children")) {
+            JsonArray childrenJson = json.getAsJsonArray("children");
+            for (JsonElement child : childrenJson) {
+                this.children.add(new Node(child.getAsJsonObject()));
+            }
+        }
     }
 
     public String getName() {
