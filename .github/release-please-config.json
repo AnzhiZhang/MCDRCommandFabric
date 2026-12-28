@@ -32,6 +32,15 @@
           "jsonpath": "$.mod.version"
         }
       ]
+    },
+    "forge": {
+      "package-name": "forge",
+      "extra-files": [
+        {
+          "type": "generic",
+          "path": "gradle.properties"
+        }
+      ]
     }
   }
 }

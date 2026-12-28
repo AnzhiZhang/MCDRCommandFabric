@@ -46,3 +46,11 @@ jobs:
     secrets:
       MODRINTH_TOKEN: ${{ secrets.MODRINTH_TOKEN }}
       CURSEFORGE_TOKEN: ${{ secrets.CURSEFORGE_TOKEN }}
+
+  forge:
+    needs: release-please
+    if: contains(needs.release-please.outputs.paths_released, '"forge"')
+    uses: ./.github/workflows/forge.yml
+    secrets:
+      MODRINTH_TOKEN: ${{ secrets.MODRINTH_TOKEN }}
+      CURSEFORGE_TOKEN: ${{ secrets.CURSEFORGE_TOKEN }}

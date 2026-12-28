@@ -1,0 +1,22 @@
+pluginManagement {
+    repositories {
+        mavenCentral()
+        gradlePluginPortal()
+        maven {
+            name = 'MinecraftForge'
+            url = 'https://maven.minecraftforge.net/'
+        }
+    }
+}
+
+plugins {
+    id 'org.gradle.toolchains.foojay-resolver-convention' version '1.0.0'
+}
+
+rootProject.name = 'MCDRCommandBridge-Forge'
+
+// Two build targets share the same Mojang-mapped source but produce
+// differently-renamed runtime jars (see the per-project README / memory note):
+//   forge-1.20   -> SRG-renamed jar for Minecraft 1.20 – 1.20.4
+//   forge-1.20.6 -> Mojang-mapped jar for Minecraft 1.20.6
+include 'forge-1.20', 'forge-1.20.6'
