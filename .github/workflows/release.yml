@@ -23,11 +23,29 @@ jobs:
           config-file: .github/release-please-config.json
           manifest-file: .github/.release-please-manifest.json
 
-  build:
+  prepare:
     runs-on: ubuntu-latest
-    name: Build
+    name: Prepare Versions
     needs: release-please
     if: ${{ needs.release-please.outputs.release_created == 'true' }}
+    outputs:
+      matrix: ${{ steps.matrix.outputs.matrix }}
+    steps:
+      - name: Check Out
+        uses: actions/checkout@v6
+
+      - name: Build version matrix
+        id: matrix
+        run: python3 .github/workflows/scripts/release_matrix.py >> "$GITHUB_OUTPUT"
+
+  build:
+    runs-on: ubuntu-latest
+    name: Build and Publish
+    needs: [release-please, prepare]
+    if: ${{ needs.release-please.outputs.release_created == 'true' }}
+    strategy:
+      fail-fast: false
+      matrix: ${{ fromJson(needs.prepare.outputs.matrix) }}
     steps:
       - name: Check Out
         uses: actions/checkout@v6
@@ -41,11 +59,31 @@ jobs:
       - name: Build
         run: |
           chmod +x ./gradlew
-          ./gradlew buildAndCollect
+          ./gradlew :${{ matrix.target }}:buildAndCollect
 
-      - name: Upload
+      - name: Get Release Changelog
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          find build/libs -type f -name '*.jar' ! -name '*-sources.jar' -print0 \
-            | xargs -0 gh release upload "${{ needs.release-please.outputs.tag_name }}" --clobber
+          gh release view "${{ needs.release-please.outputs.tag_name }}" \
+            --json body -q .body > RELEASE_CHANGELOG.md
+
+      - name: Publish
+        uses: Kir-Antipov/mc-publish@v3.3
+        with:
+          modrinth-id: kV8qN2Aj
+          modrinth-token: ${{ secrets.MODRINTH_TOKEN }}
+
+          curseforge-id: 811204
+          curseforge-token: ${{ secrets.CURSEFORGE_TOKEN }}
+
+          files: build/libs/${{ matrix.version }}/mcdrcommand-${{ matrix.version }}+${{ matrix.target }}.jar
+          version: ${{ matrix.version }}-${{ matrix.target }}
+          name: MCDRCommand ${{ matrix.version }} for Minecraft ${{ matrix.target }}
+          version-type: release
+          changelog-file: RELEASE_CHANGELOG.md
+
+          loaders: fabric
+          environment: server
+          game-versions: ${{ matrix.game_versions }}
+          game-version-filter: releases
