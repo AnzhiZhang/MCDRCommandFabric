@@ -6,7 +6,7 @@
 [![Build](https://img.shields.io/github/actions/workflow/status/AnzhiZhang/MCDRCommandBridge/release.yml?label=Build&branch=main)](https://github.com/AnzhiZhang/MCDRCommandBridge/actions/workflows/release.yml)
 [![Modrinth](https://img.shields.io/modrinth/v/kV8qN2Aj?logo=modrinth&label=Modrinth&color=%2300AF5C)](https://modrinth.com/mod/mcdr-command-bridge)
 [![CurseForge](https://cf.way2muchnoise.eu/short_811204_downloads.svg)](https://www.curseforge.com/minecraft/mc-mods/mcdr-command-bridge)
-[![CurseForge Paper](https://img.shields.io/curseforge/dt/1913505?logo=curseforge&label=CurseForge%20Paper&color=%23F16436)](https://www.curseforge.com/minecraft/bukkit-plugins/mcdr-command-bridge-plugin)
+[![CurseForge Paper](https://cf.way2muchnoise.eu/short_1913505_downloads.svg)](https://www.curseforge.com/minecraft/bukkit-plugins/mcdr-command-bridge-plugin)
 [![Release](https://shields.io/github/v/release/AnzhiZhang/MCDRCommandBridge?display_name=tag&include_prereleases&label=Release)](https://github.com/AnzhiZhang/MCDRCommandBridge/releases/latest)
 
 在 Minecraft 中注册 [MCDR](https://github.com/Fallen-Breath/MCDReforged) 指令以获得补全等功能。
