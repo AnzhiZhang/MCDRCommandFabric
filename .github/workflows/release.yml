@@ -79,7 +79,7 @@ jobs:
 
           files: build/libs/${{ matrix.version }}/mcdrcommand-${{ matrix.version }}+${{ matrix.target }}.jar
           version: ${{ matrix.version }}-${{ matrix.target }}
-          name: MCDRCommand ${{ matrix.version }} for Minecraft ${{ matrix.target }}
+          name: MCDRCommand-${{ matrix.version }}-fabric-${{ matrix.target }}
           version-type: release
           changelog-file: RELEASE_CHANGELOG.md
 
