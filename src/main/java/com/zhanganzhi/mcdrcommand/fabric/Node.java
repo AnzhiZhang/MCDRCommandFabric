@@ -20,12 +20,12 @@ import net.minecraft.commands.Commands;
 
 public class Node {
     public static final Codec<Node> CODEC = Codec.recursive(
-        "Node",
-        self -> RecordCodecBuilder.create(instance -> instance.group(
-            Codec.STRING.fieldOf("name").forGetter(node -> node.name),
-            Codec.STRING.fieldOf("type").forGetter(node -> node.type),
-            self.listOf().optionalFieldOf("children", List.of()).forGetter(node -> node.children)
-        ).apply(instance, Node::new))
+            "Node",
+            self -> RecordCodecBuilder.create(instance -> instance.group(
+                    Codec.STRING.fieldOf("name").forGetter(node -> node.name),
+                    Codec.STRING.fieldOf("type").forGetter(node -> node.type),
+                    self.listOf().optionalFieldOf("children", List.of()).forGetter(node -> node.children)
+            ).apply(instance, Node::new))
     );
 
     private static final DynamicCommandExceptionType NOT_LITERAL = new DynamicCommandExceptionType(arg -> new LiteralMessage("Invalid type, expected LITERAL but found '" + arg + "'"));
@@ -73,11 +73,10 @@ public class Node {
 
     public int commonHandler(CommandContext<CommandSourceStack> context) {
         MCDRCommand.LOGGER.info(
-            "<{}> {}",
-            context.getSource().getTextName(),
-            context.getInput()
+                "<{}> {}",
+                context.getSource().getTextName(),
+                context.getInput()
         );
         return Command.SINGLE_SUCCESS;
     }
-
 }

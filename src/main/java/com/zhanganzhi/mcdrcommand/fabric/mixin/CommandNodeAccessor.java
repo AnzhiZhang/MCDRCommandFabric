@@ -11,7 +11,7 @@ import java.util.Map;
 public interface CommandNodeAccessor {
     @Accessor
     Map<String, CommandNode<?>> getChildren();
+
     @Accessor
     Map<String, LiteralCommandNode<?>> getLiterals();
-
 }

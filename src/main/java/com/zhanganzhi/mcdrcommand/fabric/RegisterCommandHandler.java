@@ -54,10 +54,11 @@ public class RegisterCommandHandler implements Command<CommandSourceStack> {
                 dispatcher.register(node.buildRoot());
             }
             context.getSource().sendSuccess(
-                () -> Component.literal("Registered %s commands".formatted(nodes.size())),
-                false
+                    () -> Component.literal("Registered %s commands".formatted(nodes.size())),
+                    false
             );
         }
+
         // send command tree
         PlayerList playerList = server.getPlayerList();
         playerList.getPlayers().forEach(playerList::sendPlayerPermissionLevel);

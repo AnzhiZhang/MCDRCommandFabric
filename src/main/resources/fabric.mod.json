@@ -1,8 +1,8 @@
 {
   "schemaVersion": 1,
-  "id": "mcdrcommand",
+  "id": "${id}",
   "version": "${version}",
-  "name": "MCDRCommand",
+  "name": "${name}",
   "description": "Register MCDReforged commands in Minecraft",
   "authors": [
     "Andy Zhang",
@@ -23,8 +23,10 @@
   "mixins": [
     "mcdrcommand.mixins.json"
   ],
+  "accessWidener": "mcdrcommand.ct",
   "depends": {
-    "minecraft": "26.3",
+    "fabricloader": ">=${loader}",
+    "minecraft": "${minecraft}",
     "fabric-command-api-v2": "*"
   }
 }

@@ -1,0 +1,15 @@
+# See https://stonecutter.kikugie.dev/wiki/config/properties#centralized-properties
+mod.id = "mcdrcommand"
+mod.name = "MCDRCommand"
+mod.group = "com.zhanganzhi.mcdrcommand"
+mod.version = "1.3.1"
+
+deps.fabric_loader = "0.20.1"
+loomx.loom_version = "1.19-SNAPSHOT"
+
+["26.3"]
+mod.mc_compat = "~26.3"
+mod.mc_releases = ["26.3"]
+
+deps.fabric_api = "0.165.2+26.3"
+
