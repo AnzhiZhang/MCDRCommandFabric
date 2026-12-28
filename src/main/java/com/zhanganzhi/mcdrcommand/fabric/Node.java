@@ -54,14 +54,27 @@ public class Node {
     }
 
     public ArgumentBuilder<CommandSourceStack, ?> build() {
-        ArgumentBuilder<CommandSourceStack, ?> builder = switch (this.type) {
-            case "LITERAL" -> Commands.literal(this.name);
-            case "INTEGER" -> Commands.argument(this.name, Compat.integer());
-            case "FLOAT" -> Commands.argument(this.name, Compat.doubleArg());
-            case "QUOTABLE_TEXT" -> Commands.argument(this.name, Compat.string());
-            case "GREEDY_TEXT" -> Commands.argument(this.name, Compat.greedyString());
-            default -> Commands.argument(this.name, Compat.word());
-        };
+        ArgumentBuilder<CommandSourceStack, ?> builder;
+        switch (this.type) {
+            case "LITERAL":
+                builder = Commands.literal(this.name);
+                break;
+            case "INTEGER":
+                builder = Commands.argument(this.name, Compat.integer());
+                break;
+            case "FLOAT":
+                builder = Commands.argument(this.name, Compat.doubleArg());
+                break;
+            case "QUOTABLE_TEXT":
+                builder = Commands.argument(this.name, Compat.string());
+                break;
+            case "GREEDY_TEXT":
+                builder = Commands.argument(this.name, Compat.greedyString());
+                break;
+            default:
+                builder = Commands.argument(this.name, Compat.word());
+                break;
+        }
         for (Node child : this.children) {
             builder.then(child.build());
         }
@@ -72,7 +85,7 @@ public class Node {
         MCDRCommand.LOGGER.info(
                 "<{}> {}",
                 context.getSource().getTextName(),
-                context.getInput()
+                Compat.getInput(context)
         );
         return Command.SINGLE_SUCCESS;
     }

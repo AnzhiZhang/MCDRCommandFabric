@@ -4,11 +4,9 @@ import java.util.ArrayList;
 import java.util.Map;
 
 import com.google.gson.JsonElement;
-import com.google.gson.JsonParser;
 import com.mojang.brigadier.exceptions.CommandSyntaxException;
 import com.zhanganzhi.mcdrcommand.fabric.mixin.CommandNodeAccessor;
 import net.minecraft.commands.CommandSourceStack;
-import net.minecraft.network.chat.Component;
 import net.minecraft.server.MinecraftServer;
 import com.mojang.brigadier.tree.CommandNode;
 import com.mojang.brigadier.tree.LiteralCommandNode;
@@ -44,7 +42,7 @@ public class RegisterCommandHandler implements Command<CommandSourceStack> {
 
         // register commands
         String data = Compat.getString(context, "data");
-        JsonElement array = JsonParser.parseString(data).getAsJsonObject().get("data");
+        JsonElement array = Compat.parseJson(data).getAsJsonObject().get("data");
 
         int count = 0;
         if (array != null && array.isJsonArray()) {
@@ -57,12 +55,7 @@ public class RegisterCommandHandler implements Command<CommandSourceStack> {
         }
 
         if (count > 0) {
-            final int registeredCount = count;
-            Compat.sendSuccess(
-                    context.getSource(),
-                    () -> Component.literal("Registered %s commands".formatted(registeredCount)),
-                    false
-            );
+            Compat.sendSuccess(context.getSource(), String.format("Registered %s commands", count));
         }
 
         // send command tree

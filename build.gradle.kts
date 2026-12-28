@@ -47,7 +47,9 @@ dependencies {
 
     // Use `mod{dependency type}` even on 26.1+ - loom-back-compat converts them
     modImplementation("net.fabricmc:fabric-loader:${sc.properties["deps.fabric_loader"]}")
-    fapi("fabric-command-api-v2")
+
+    // fabric-command-api-v2 was introduced in 1.19; 1.16 uses v1
+    fapi(if (sc.current.parsed >= "1.19") "fabric-command-api-v2" else "fabric-command-api-v1")
     if (sc.current.parsed >= "26.4") {
         fapi("fabric-permission-api-v1")
     }
@@ -96,6 +98,7 @@ tasks {
             register("version", sc.properties["mod.version"])
             register("minecraft", sc.properties["mod.mc_compat"])
             register("loader", Regex("\\d+\\.\\d+").find(sc.properties["deps.fabric_loader"])!!.value)
+            register("command_api", if (sc.current.parsed >= "1.19") "fabric-command-api-v2" else "fabric-command-api-v1")
         }
 
         filesMatching("fabric.mod.json") { expand(props) }

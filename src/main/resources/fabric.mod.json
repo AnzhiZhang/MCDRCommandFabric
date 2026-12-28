@@ -7,14 +7,44 @@
   "authors": [
     "Andy Zhang"
   ],
-  "contributors": {
-    "czruby": "https://github.com/czruby",
-    "YaoSiQian": "https://github.com/YaoSiQian",
-    "Nesquate": "https://github.com/Nesquate",
-    "Cjsah": "https://github.com/Cjsah",
-    "DreamOfIce": "https://github.com/DreamOfIce",
-    "Pau1am": "https://github.com/Pau1am"
-  },
+  "contributors": [
+    {
+      "name": "czruby",
+      "contact": {
+        "homepage": "https://github.com/czruby"
+      }
+    },
+    {
+      "name": "YaoSiQian",
+      "contact": {
+        "homepage": "https://github.com/YaoSiQian"
+      }
+    },
+    {
+      "name": "Nesquate",
+      "contact": {
+        "homepage": "https://github.com/Nesquate"
+      }
+    },
+    {
+      "name": "Cjsah",
+      "contact": {
+        "homepage": "https://github.com/Cjsah"
+      }
+    },
+    {
+      "name": "DreamOfIce",
+      "contact": {
+        "homepage": "https://github.com/DreamOfIce"
+      }
+    },
+    {
+      "name": "Pau1am",
+      "contact": {
+        "homepage": "https://github.com/Pau1am"
+      }
+    }
+  ],
   "contact": {
     "homepage": "https://modrinth.com/mod/mcdr-command-fabric",
     "sources": "https://github.com/AnzhiZhang/MCDRCommandFabric"
@@ -34,6 +64,6 @@
   "depends": {
     "fabricloader": ">=${loader}",
     "minecraft": "${minecraft}",
-    "fabric-command-api-v2": "*"
+    "${command_api}": "*"
   }
 }
