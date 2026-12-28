@@ -2,7 +2,7 @@
 mod.id = "mcdrcommand"
 mod.name = "MCDRCommand"
 mod.group = "com.zhanganzhi.mcdrcommand"
-mod.version = "1.3.1"
+mod.version = "1.4.0"
 
 deps.fabric_loader = "0.20.1"
 loomx.loom_version = "1.19-SNAPSHOT"
