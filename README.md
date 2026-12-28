@@ -24,3 +24,23 @@ Example: `!!MCDR` will be registed as `/!!MCDR`, `!!qb` to `/!!qb`.
 Install this mod and then install MCDReforged plugin [Minecraft Command Register](https://github.com/AnzhiZhang/MCDReforgedPlugins/tree/main/src/minecraft_command_register)
 
 安装此模组，并安装 MCDR 插件 [Minecraft Command Register](https://github.com/AnzhiZhang/MCDReforgedPlugins/tree/main/src/minecraft_command_register)
+
+## Paper Server | Paper 服务端
+
+On Paper, enable command tree syncing in `config/paper-global.yml`:
+
+```yaml
+commands:
+  tab-completion: true
+```
+
+Otherwise the server sends an empty command tree to clients and in-game command completion will not work.
+
+Paper 需要在 `config/paper-global.yml` 中启用命令树同步：
+
+```yaml
+commands:
+  tab-completion: true
+```
+
+否则服务端会向客户端发送空命令树，游戏内命令补全不会生效。

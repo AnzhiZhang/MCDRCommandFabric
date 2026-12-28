@@ -13,6 +13,15 @@
           "jsonpath": "$.mod.version"
         }
       ]
+    },
+    "paper": {
+      "package-name": "paper",
+      "extra-files": [
+        {
+          "type": "generic",
+          "path": "build.gradle.kts"
+        }
+      ]
     }
   }
 }

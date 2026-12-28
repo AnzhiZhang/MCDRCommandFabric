@@ -1,0 +1,7 @@
+name: MCDRCommandBridge
+version: ${version}
+main: com.zhanganzhi.mcdrcommandbridge.paper.MCDRCommandPaper
+api-version: '1.13'
+description: Register MCDReforged commands in Minecraft for completion.
+authors: [Andy Zhang]
+website: https://github.com/AnzhiZhang/MCDRCommandBridge
