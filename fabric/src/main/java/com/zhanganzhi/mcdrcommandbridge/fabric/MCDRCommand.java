@@ -1,4 +1,4 @@
-package com.zhanganzhi.mcdrcommand.fabric;
+package com.zhanganzhi.mcdrcommandbridge.fabric;
 
 import net.minecraft.commands.CommandSourceStack;
 import net.minecraft.commands.Commands;

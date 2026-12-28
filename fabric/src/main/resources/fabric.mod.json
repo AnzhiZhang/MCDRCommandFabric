@@ -50,17 +50,17 @@
     "sources": "https://github.com/AnzhiZhang/MCDRCommandBridge"
   },
   "license": "GPL",
-  "icon": "assets/mcdrcommand/icon.png",
+  "icon": "assets/mcdrcommandbridge/icon.png",
   "environment": "*",
   "entrypoints": {
     "main": [
-      "com.zhanganzhi.mcdrcommand.fabric.MCDRCommand"
+      "com.zhanganzhi.mcdrcommandbridge.fabric.MCDRCommand"
     ]
   },
   "mixins": [
-    "mcdrcommand.mixins.json"
+    "mcdrcommandbridge.mixins.json"
   ],
-  "accessWidener": "mcdrcommand.ct",
+  "accessWidener": "mcdrcommandbridge.ct",
   "depends": {
     "fabricloader": ">=${loader}",
     "minecraft": "${minecraft}",

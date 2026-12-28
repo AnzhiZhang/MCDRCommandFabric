@@ -1,7 +1,7 @@
 # See https://stonecutter.kikugie.dev/wiki/config/properties#centralized-properties
-mod.id = "mcdrcommand"
-mod.name = "MCDRCommand"
-mod.group = "com.zhanganzhi.mcdrcommand"
+mod.id = "mcdrcommandbridge"
+mod.name = "MCDRCommandBridge"
+mod.group = "com.zhanganzhi.mcdrcommandbridge"
 mod.version = "1.4.0"
 
 deps.fabric_loader = "0.20.1"

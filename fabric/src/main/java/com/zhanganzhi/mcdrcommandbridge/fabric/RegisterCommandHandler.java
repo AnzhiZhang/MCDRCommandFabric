@@ -1,11 +1,11 @@
-package com.zhanganzhi.mcdrcommand.fabric;
+package com.zhanganzhi.mcdrcommandbridge.fabric;
 
 import java.util.ArrayList;
 import java.util.Map;
 
 import com.google.gson.JsonElement;
 import com.mojang.brigadier.exceptions.CommandSyntaxException;
-import com.zhanganzhi.mcdrcommand.fabric.mixin.CommandNodeAccessor;
+import com.zhanganzhi.mcdrcommandbridge.fabric.mixin.CommandNodeAccessor;
 import net.minecraft.commands.CommandSourceStack;
 import net.minecraft.server.MinecraftServer;
 import com.mojang.brigadier.tree.CommandNode;

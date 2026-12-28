@@ -1,4 +1,4 @@
-package com.zhanganzhi.mcdrcommand.fabric.mixin;
+package com.zhanganzhi.mcdrcommandbridge.fabric.mixin;
 
 import com.mojang.brigadier.tree.CommandNode;
 import com.mojang.brigadier.tree.LiteralCommandNode;

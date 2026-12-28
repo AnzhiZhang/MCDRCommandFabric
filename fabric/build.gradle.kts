@@ -5,7 +5,7 @@ plugins {
 
 // DO NOT set group = ...!
 version = "${sc.properties["mod.version"]}+${sc.current.version}"
-base.archivesName = sc.properties["mod.id"]
+base.archivesName = sc.properties["mod.name"]
 
 val requiredJava: JavaVersion = when {
     sc.current.parsed >= "26.1" -> JavaVersion.VERSION_25
@@ -58,7 +58,7 @@ dependencies {
 loom {
     fabricModJsonPath = rootProject.file("src/main/resources/fabric.mod.json") // Useful for interface injection
     accessWidenerPath = sc.process(
-        rootProject.file("src/main/resources/mcdrcommand.ct"),
+        rootProject.file("src/main/resources/mcdrcommandbridge.ct"),
         "build/processed.ct"
     )
 

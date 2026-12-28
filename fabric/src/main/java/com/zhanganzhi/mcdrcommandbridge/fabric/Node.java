@@ -1,4 +1,4 @@
-package com.zhanganzhi.mcdrcommand.fabric;
+package com.zhanganzhi.mcdrcommandbridge.fabric;
 
 import java.util.ArrayList;
 import java.util.List;
