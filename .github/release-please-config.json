@@ -22,6 +22,16 @@
           "path": "build.gradle.kts"
         }
       ]
+    },
+    "neoforge": {
+      "package-name": "neoforge",
+      "extra-files": [
+        {
+          "type": "toml",
+          "path": "stonecutter.properties.toml",
+          "jsonpath": "$.mod.version"
+        }
+      ]
     }
   }
 }

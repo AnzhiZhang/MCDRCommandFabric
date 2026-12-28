@@ -1,0 +1,17 @@
+# See https://stonecutter.kikugie.dev/wiki/config/properties#centralized-properties
+mod.id = "mcdrcommandbridge"
+mod.name = "MCDRCommandBridge"
+mod.group = "com.zhanganzhi.mcdrcommandbridge"
+mod.version = "0.1.0"
+
+loomx.loom_version = "1.19-SNAPSHOT"
+
+["1.21.11"]
+mod.mc_releases = ["1.21", "1.21.1", "1.21.3", "1.21.4", "1.21.5", "1.21.8", "1.21.10", "1.21.11"]
+mod.mc_compat = "[1.21, 1.21.11]"
+deps.neo_loader = "21.11.48"
+
+["26.3"]
+mod.mc_releases = ["26.1", "26.1.1", "26.1.2", "26.2", "26.3"]
+mod.mc_compat = "[26.1, 26.3]"
+deps.neo_loader = "26.3.0.119"

@@ -1,0 +1,20 @@
+license = "GPL-3.0-or-later"
+
+modLoader = "javafml"
+loaderVersion = "[2,)"
+
+[[mods]]
+modId = "${id}"
+displayName = "${name}"
+version = "${version}"
+authors = "Andy Zhang"
+description = "Register MCDReforged commands in Minecraft"
+logoFile = "assets/mcdrcommandbridge/icon.png"
+credits = "czruby, YaoSiQian, Nesquate, Cjsah, DreamOfIce, Pau1am"
+
+[[dependencies.${id}]]
+modId = "minecraft"
+type = "required"
+versionRange = "${minecraft}"
+ordering = "NONE"
+side = "BOTH"

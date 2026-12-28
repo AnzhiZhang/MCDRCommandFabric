@@ -38,3 +38,11 @@ jobs:
     secrets:
       MODRINTH_TOKEN: ${{ secrets.MODRINTH_TOKEN }}
       CURSEFORGE_TOKEN: ${{ secrets.CURSEFORGE_TOKEN }}
+
+  neoforge:
+    needs: release-please
+    if: contains(needs.release-please.outputs.paths_released, '"neoforge"')
+    uses: ./.github/workflows/neoforge.yml
+    secrets:
+      MODRINTH_TOKEN: ${{ secrets.MODRINTH_TOKEN }}
+      CURSEFORGE_TOKEN: ${{ secrets.CURSEFORGE_TOKEN }}

@@ -1,0 +1,74 @@
+name: NeoForge
+
+on:
+  workflow_call:
+    secrets:
+      MODRINTH_TOKEN:
+        required: true
+      CURSEFORGE_TOKEN:
+        required: true
+
+jobs:
+  prepare:
+    runs-on: ubuntu-latest
+    name: Prepare Versions
+    outputs:
+      matrix: ${{ steps.matrix.outputs.matrix }}
+      version: ${{ steps.matrix.outputs.version }}
+    steps:
+      - name: Check Out
+        uses: actions/checkout@v6
+
+      - name: Build version matrix
+        id: matrix
+        run: python3 .github/workflows/scripts/neoforge_matrix.py >> "$GITHUB_OUTPUT"
+
+  build:
+    runs-on: ubuntu-latest
+    name: Build and Publish
+    needs: prepare
+    strategy:
+      fail-fast: false
+      matrix: ${{ fromJson(needs.prepare.outputs.matrix) }}
+    steps:
+      - name: Check Out
+        uses: actions/checkout@v6
+
+      - name: Setup Java
+        uses: actions/setup-java@v5
+        with:
+          distribution: temurin
+          java-version: 25
+
+      - name: Build
+        working-directory: neoforge
+        run: |
+          chmod +x ./gradlew
+          ./gradlew :${{ matrix.target }}:buildAndCollect
+
+      - name: Get Release Changelog
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh release view "neoforge-v${{ needs.prepare.outputs.version }}" \
+            --json body -q .body > RELEASE_CHANGELOG.md
+
+      - name: Publish
+        uses: Kir-Antipov/mc-publish@v3.3
+        with:
+          modrinth-id: kV8qN2Aj
+          modrinth-token: ${{ secrets.MODRINTH_TOKEN }}
+
+          curseforge-id: 811204
+          curseforge-token: ${{ secrets.CURSEFORGE_TOKEN }}
+
+          files: neoforge/build/libs/${{ matrix.version }}/MCDRCommandBridge-NeoForge-${{ matrix.version }}+${{ matrix.target }}.jar
+          version: ${{ matrix.version }}-${{ matrix.target }}
+          name: MCDRCommandBridge-${{ matrix.version }}-neoforge-${{ matrix.target }}
+          version-type: release
+          changelog-file: RELEASE_CHANGELOG.md
+
+          loaders: neoforge
+          environment: server
+          game-versions: ${{ matrix.game_versions }}
+          game-version-filter: releases
