@@ -4,9 +4,6 @@ import java.util.List;
 
 import com.mojang.brigadier.Command;
 import com.mojang.brigadier.LiteralMessage;
-import com.mojang.brigadier.arguments.DoubleArgumentType;
-import com.mojang.brigadier.arguments.IntegerArgumentType;
-import com.mojang.brigadier.arguments.StringArgumentType;
 import com.mojang.brigadier.builder.ArgumentBuilder;
 import com.mojang.brigadier.builder.LiteralArgumentBuilder;
 
@@ -59,11 +56,11 @@ public class Node {
     public ArgumentBuilder<CommandSourceStack, ?> build() {
         ArgumentBuilder<CommandSourceStack, ?> builder = switch (this.type) {
             case "LITERAL" -> Commands.literal(this.name);
-            case "INTEGER" -> Commands.argument(this.name, IntegerArgumentType.integer());
-            case "FLOAT" -> Commands.argument(this.name, DoubleArgumentType.doubleArg());
-            case "QUOTABLE_TEXT" -> Commands.argument(this.name, StringArgumentType.string());
-            case "GREEDY_TEXT" -> Commands.argument(this.name, StringArgumentType.greedyString());
-            default -> Commands.argument(this.name, StringArgumentType.word());
+            case "INTEGER" -> Commands.argument(this.name, Compat.integer());
+            case "FLOAT" -> Commands.argument(this.name, Compat.doubleArg());
+            case "QUOTABLE_TEXT" -> Commands.argument(this.name, Compat.string());
+            case "GREEDY_TEXT" -> Commands.argument(this.name, Compat.greedyString());
+            default -> Commands.argument(this.name, Compat.word());
         };
         for (Node child : this.children) {
             builder.then(child.build());

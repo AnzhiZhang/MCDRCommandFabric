@@ -1,4 +1,4 @@
-stonecutter active "26.3"
+stonecutter active "26.4.1"
 
 // See https://stonecutter.kikugie.dev/wiki/config/params
 stonecutter parameters {

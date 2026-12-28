@@ -48,6 +48,9 @@ dependencies {
     // Use `mod{dependency type}` even on 26.1+ - loom-back-compat converts them
     modImplementation("net.fabricmc:fabric-loader:${sc.properties["deps.fabric_loader"]}")
     fapi("fabric-command-api-v2")
+    if (sc.current.parsed >= "26.4") {
+        fapi("fabric-permission-api-v1")
+    }
 }
 
 loom {

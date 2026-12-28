@@ -17,18 +17,21 @@ import com.mojang.brigadier.tree.CommandNode;
 import com.mojang.brigadier.tree.LiteralCommandNode;
 import com.mojang.brigadier.Command;
 import com.mojang.brigadier.CommandDispatcher;
-import com.mojang.brigadier.arguments.StringArgumentType;
 import com.mojang.brigadier.context.CommandContext;
 
 import net.minecraft.server.players.PlayerList;
 
 public class RegisterCommandHandler implements Command<CommandSourceStack> {
     private final ArrayList<String> registeredCommands = new ArrayList<>();
+    private final CommandDispatcher<CommandSourceStack> dispatcher;
+
+    public RegisterCommandHandler(CommandDispatcher<CommandSourceStack> dispatcher) {
+        this.dispatcher = dispatcher;
+    }
 
     @Override
     public int run(CommandContext<CommandSourceStack> context) throws CommandSyntaxException {
         MinecraftServer server = context.getSource().getServer();
-        CommandDispatcher<CommandSourceStack> dispatcher = server.getCommands().getDispatcher();
 
         // unregister commands
         CommandNodeAccessor root = (CommandNodeAccessor) dispatcher.getRoot();
@@ -43,7 +46,7 @@ public class RegisterCommandHandler implements Command<CommandSourceStack> {
         this.registeredCommands.clear();
 
         // register commands
-        String data = StringArgumentType.getString(context, "data");
+        String data = Compat.getString(context, "data");
         JsonElement array = JsonParser.parseString(data).getAsJsonObject().get("data");
 
         Optional<List<Node>> result = Node.CODEC.listOf().parse(JsonOps.INSTANCE, array).result();
