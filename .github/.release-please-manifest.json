@@ -1,5 +1,6 @@
 {
   "fabric": "1.4.0",
-  "paper": "0.0.0",
-  "neoforge": "1.0.0"
+  "forge": "0.0.0",
+  "neoforge": "1.0.0",
+  "paper": "0.0.0"
 }

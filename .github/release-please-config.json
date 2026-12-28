@@ -14,12 +14,12 @@
         }
       ]
     },
-    "paper": {
-      "package-name": "paper",
+    "forge": {
+      "package-name": "forge",
       "extra-files": [
         {
           "type": "generic",
-          "path": "build.gradle.kts"
+          "path": "gradle.properties"
         }
       ]
     },
@@ -30,6 +30,15 @@
           "type": "toml",
           "path": "stonecutter.properties.toml",
           "jsonpath": "$.mod.version"
+        }
+      ]
+    },
+    "paper": {
+      "package-name": "paper",
+      "extra-files": [
+        {
+          "type": "generic",
+          "path": "build.gradle.kts"
         }
       ]
     }

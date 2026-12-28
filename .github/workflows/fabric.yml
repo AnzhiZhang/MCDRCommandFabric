@@ -21,7 +21,7 @@ jobs:
 
       - name: Build version matrix
         id: matrix
-        run: python3 .github/workflows/scripts/fabric_matrix.py >> "$GITHUB_OUTPUT"
+        run: python3 .github/workflows/scripts/stonecutter_matrix.py fabric >> "$GITHUB_OUTPUT"
 
   build:
     runs-on: ubuntu-latest

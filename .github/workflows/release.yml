@@ -31,10 +31,10 @@ jobs:
       MODRINTH_TOKEN: ${{ secrets.MODRINTH_TOKEN }}
       CURSEFORGE_TOKEN: ${{ secrets.CURSEFORGE_TOKEN }}
 
-  paper:
+  forge:
     needs: release-please
-    if: contains(needs.release-please.outputs.paths_released, '"paper"')
-    uses: ./.github/workflows/paper.yml
+    if: contains(needs.release-please.outputs.paths_released, '"forge"')
+    uses: ./.github/workflows/forge.yml
     secrets:
       MODRINTH_TOKEN: ${{ secrets.MODRINTH_TOKEN }}
       CURSEFORGE_TOKEN: ${{ secrets.CURSEFORGE_TOKEN }}
@@ -43,6 +43,14 @@ jobs:
     needs: release-please
     if: contains(needs.release-please.outputs.paths_released, '"neoforge"')
     uses: ./.github/workflows/neoforge.yml
+    secrets:
+      MODRINTH_TOKEN: ${{ secrets.MODRINTH_TOKEN }}
+      CURSEFORGE_TOKEN: ${{ secrets.CURSEFORGE_TOKEN }}
+
+  paper:
+    needs: release-please
+    if: contains(needs.release-please.outputs.paths_released, '"paper"')
+    uses: ./.github/workflows/paper.yml
     secrets:
       MODRINTH_TOKEN: ${{ secrets.MODRINTH_TOKEN }}
       CURSEFORGE_TOKEN: ${{ secrets.CURSEFORGE_TOKEN }}

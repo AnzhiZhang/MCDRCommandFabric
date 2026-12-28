@@ -1,0 +1,40 @@
+// Root build. Each subproject is a self-contained ForgeGradle project that
+// consumes the shared source tree under common/ and only differs in the
+// Minecraft/Forge version it targets and how the jar is renamed.
+//
+// The shared mod identity lives in gradle.properties. Version-specific values
+// (minecraft_version, forge_version, *_version_range) live in each
+// subproject's own gradle.properties.
+
+subprojects {
+    apply plugin: 'java'
+    apply plugin: 'idea'
+    apply plugin: 'eclipse'
+
+    // Use the shared Mojang-mapped source and resources.
+    sourceSets {
+        main {
+            java.srcDirs = [rootProject.file('common/src/main/java')]
+            resources.srcDirs = [rootProject.file('common/src/main/resources')]
+        }
+    }
+
+    repositories {
+        mavenCentral()
+        maven {
+            name = 'MinecraftForge'
+            url = 'https://maven.minecraftforge.net/'
+        }
+    }
+
+    tasks.withType(JavaCompile).configureEach {
+        options.encoding = 'UTF-8'
+    }
+
+    // This mod has no unit tests; the default test task would try to resolve
+    // the full Minecraft runtime (including macOS-native LWJGL jars) for an
+    // empty source set.
+    tasks.withType(Test).configureEach {
+        enabled = false
+    }
+}
