@@ -16,6 +16,9 @@ jobs:
     outputs:
       paths_released: ${{ steps.release-please.outputs.paths_released }}
     steps:
+      - name: Check Out
+        uses: actions/checkout@v6
+
       - name: Release Please
         uses: googleapis/release-please-action@v5
         id: release-please
@@ -23,34 +26,70 @@ jobs:
           config-file: .github/release-please-config.json
           manifest-file: .github/.release-please-manifest.json
 
-  fabric:
+  prepare:
+    runs-on: ubuntu-latest
+    name: Prepare Versions
     needs: release-please
-    if: contains(needs.release-please.outputs.paths_released, '"fabric"')
-    uses: ./.github/workflows/fabric.yml
-    secrets:
-      MODRINTH_TOKEN: ${{ secrets.MODRINTH_TOKEN }}
-      CURSEFORGE_TOKEN: ${{ secrets.CURSEFORGE_TOKEN }}
+    outputs:
+      has_releases: ${{ steps.matrix.outputs.has_releases }}
+      matrix: ${{ steps.matrix.outputs.matrix }}
+    steps:
+      - name: Check Out
+        uses: actions/checkout@v6
 
-  forge:
-    needs: release-please
-    if: contains(needs.release-please.outputs.paths_released, '"forge"')
-    uses: ./.github/workflows/forge.yml
-    secrets:
-      MODRINTH_TOKEN: ${{ secrets.MODRINTH_TOKEN }}
-      CURSEFORGE_TOKEN: ${{ secrets.CURSEFORGE_TOKEN }}
+      - name: Build version matrix
+        id: matrix
+        env:
+          PATHS_RELEASED: ${{ needs.release-please.outputs.paths_released }}
+        run: python3 .github/workflows/scripts/platform_matrix.py --paths-released "$PATHS_RELEASED" >> "$GITHUB_OUTPUT"
 
-  neoforge:
-    needs: release-please
-    if: contains(needs.release-please.outputs.paths_released, '"neoforge"')
-    uses: ./.github/workflows/neoforge.yml
-    secrets:
-      MODRINTH_TOKEN: ${{ secrets.MODRINTH_TOKEN }}
-      CURSEFORGE_TOKEN: ${{ secrets.CURSEFORGE_TOKEN }}
+  build:
+    runs-on: ubuntu-latest
+    name: Build and Publish
+    needs: prepare
+    if: needs.prepare.outputs.has_releases == 'true'
+    strategy:
+      fail-fast: false
+      matrix: ${{ fromJson(needs.prepare.outputs.matrix) }}
+    steps:
+      - name: Check Out
+        uses: actions/checkout@v6
 
-  paper:
-    needs: release-please
-    if: contains(needs.release-please.outputs.paths_released, '"paper"')
-    uses: ./.github/workflows/paper.yml
-    secrets:
-      MODRINTH_TOKEN: ${{ secrets.MODRINTH_TOKEN }}
-      CURSEFORGE_TOKEN: ${{ secrets.CURSEFORGE_TOKEN }}
+      - name: Setup Java
+        uses: actions/setup-java@v5
+        with:
+          distribution: temurin
+          java-version: ${{ matrix.java }}
+
+      - name: Build
+        working-directory: ${{ matrix.directory }}
+        run: |
+          chmod +x ./gradlew
+          ${{ matrix.command }}
+
+      - name: Get Release Changelog
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh release view "${{ matrix.platform }}-v${{ matrix.version }}" \
+            --json body -q .body > RELEASE_CHANGELOG.md
+
+      - name: Publish
+        uses: Kir-Antipov/mc-publish@v3.3
+        with:
+          modrinth-id: ${{ matrix.modrinth_id }}
+          modrinth-token: ${{ secrets.MODRINTH_TOKEN }}
+
+          curseforge-id: ${{ matrix.curseforge_id }}
+          curseforge-token: ${{ secrets.CURSEFORGE_TOKEN }}
+
+          files: ${{ matrix.file }}
+          version: ${{ matrix.version }}-${{ matrix.target }}
+          name: MCDRCommandBridge-${{ matrix.version }}-${{ matrix.platform }}-${{ matrix.target }}
+          version-type: release
+          changelog-file: RELEASE_CHANGELOG.md
+
+          loaders: ${{ matrix.platform }}
+          environment: server
+          game-versions: ${{ matrix.game_versions }}
+          game-version-filter: releases

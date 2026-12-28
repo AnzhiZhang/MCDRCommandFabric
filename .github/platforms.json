@@ -1,0 +1,89 @@
+{
+  "fabric": {
+    "directory": "fabric",
+    "version": {
+      "source": "toml",
+      "path": "fabric/stonecutter.properties.toml",
+      "key": "mod.version"
+    },
+    "targets": {
+      "source": "stonecutter",
+      "path": "fabric/stonecutter.properties.toml"
+    },
+    "java": 25,
+    "command": "./gradlew :{target}:buildAndCollect",
+    "jar": "fabric/build/libs/{version}/MCDRCommandBridge-Fabric-{version}+{target}.jar",
+    "modrinth_id": "kV8qN2Aj",
+    "curseforge_id": 811204
+  },
+  "forge": {
+    "directory": "forge",
+    "version": {
+      "source": "properties",
+      "path": "forge/gradle.properties",
+      "key": "mod_version"
+    },
+    "targets": [
+      {
+        "target": "1.20",
+        "java": 17,
+        "game_versions": [
+          "1.20",
+          "1.20.1",
+          "1.20.2",
+          "1.20.3",
+          "1.20.4"
+        ]
+      },
+      {
+        "target": "1.20.6",
+        "java": 21,
+        "game_versions": [
+          "1.20.6"
+        ]
+      }
+    ],
+    "java": 17,
+    "command": "./gradlew :{target}:build",
+    "jar": "forge/{target}/build/libs/MCDRCommandBridge-Forge-{version}+{target}.jar",
+    "modrinth_id": "kV8qN2Aj",
+    "curseforge_id": 811204
+  },
+  "neoforge": {
+    "directory": "neoforge",
+    "version": {
+      "source": "toml",
+      "path": "neoforge/stonecutter.properties.toml",
+      "key": "mod.version"
+    },
+    "targets": {
+      "source": "stonecutter",
+      "path": "neoforge/stonecutter.properties.toml"
+    },
+    "java": 25,
+    "command": "./gradlew :{target}:buildAndCollect",
+    "jar": "neoforge/build/libs/{version}/MCDRCommandBridge-NeoForge-{version}+{target}.jar",
+    "modrinth_id": "kV8qN2Aj",
+    "curseforge_id": 811204
+  },
+  "paper": {
+    "directory": "paper",
+    "version": {
+      "source": "gradle-kts",
+      "path": "paper/build.gradle.kts"
+    },
+    "targets": [
+      {
+        "target": "26.4.1",
+        "game_versions": [
+          "26.4.1"
+        ]
+      }
+    ],
+    "java": 25,
+    "command": "./gradlew build -PmcTarget={target}",
+    "jar": "paper/build/libs/MCDRCommandBridge-Paper-{version}+{target}.jar",
+    "modrinth_id": "kV8qN2Aj",
+    "curseforge_id": 1913505
+  }
+}
