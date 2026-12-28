@@ -62,7 +62,7 @@ jobs:
           curseforge-id: 811204
           curseforge-token: ${{ secrets.CURSEFORGE_TOKEN }}
 
-          files: fabric/build/libs/${{ matrix.version }}/MCDRCommandBridge-${{ matrix.version }}+${{ matrix.target }}.jar
+          files: fabric/build/libs/${{ matrix.version }}/MCDRCommandBridge-Fabric-${{ matrix.version }}+${{ matrix.target }}.jar
           version: ${{ matrix.version }}-${{ matrix.target }}
           name: MCDRCommandBridge-${{ matrix.version }}-fabric-${{ matrix.target }}
           version-type: release

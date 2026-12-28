@@ -5,7 +5,7 @@ plugins {
 
 // DO NOT set group = ...!
 version = "${sc.properties["mod.version"]}+${sc.current.version}"
-base.archivesName = sc.properties["mod.name"]
+base.archivesName = "${sc.properties["mod.name"]}-Fabric"
 
 val requiredJava: JavaVersion = when {
     sc.current.parsed >= "26.1" -> JavaVersion.VERSION_25

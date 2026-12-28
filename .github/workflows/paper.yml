@@ -12,6 +12,11 @@ jobs:
   build:
     runs-on: ubuntu-latest
     name: Build and Publish
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - target: "26.4.1"
     steps:
       - name: Check Out
         uses: actions/checkout@v6
@@ -32,7 +37,7 @@ jobs:
         working-directory: paper
         run: |
           chmod +x ./gradlew
-          ./gradlew build
+          ./gradlew build -PmcTarget=${{ matrix.target }}
 
       - name: Get Release Changelog
         env:
@@ -50,13 +55,13 @@ jobs:
           curseforge-id: 1913505
           curseforge-token: ${{ secrets.CURSEFORGE_TOKEN }}
 
-          files: paper/build/libs/MCDRCommandBridge-Paper-${{ steps.version.outputs.version }}.jar
-          version: ${{ steps.version.outputs.version }}
-          name: MCDRCommandBridge-${{ steps.version.outputs.version }}-paper
+          files: paper/build/libs/MCDRCommandBridge-Paper-${{ steps.version.outputs.version }}+${{ matrix.target }}.jar
+          version: ${{ steps.version.outputs.version }}-${{ matrix.target }}
+          name: MCDRCommandBridge-${{ steps.version.outputs.version }}-paper-${{ matrix.target }}
           version-type: release
           changelog-file: RELEASE_CHANGELOG.md
 
           loaders: paper
           environment: server
-          game-versions: 26.4.1
+          game-versions: ${{ matrix.target }}
           game-version-filter: releases

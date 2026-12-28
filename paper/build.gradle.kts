@@ -31,6 +31,8 @@ tasks.processResources {
     }
 }
 
+val mcTarget = providers.gradleProperty("mcTarget").orElse("26.4.1")
+
 tasks.jar {
-    archiveFileName.set("MCDRCommandBridge-Paper-${project.version}.jar")
+    archiveFileName.set("MCDRCommandBridge-Paper-${project.version}+${mcTarget.get()}.jar")
 }
