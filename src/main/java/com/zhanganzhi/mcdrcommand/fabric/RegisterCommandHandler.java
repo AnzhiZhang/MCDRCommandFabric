@@ -58,7 +58,8 @@ public class RegisterCommandHandler implements Command<CommandSourceStack> {
 
         if (count > 0) {
             final int registeredCount = count;
-            context.getSource().sendSuccess(
+            Compat.sendSuccess(
+                    context.getSource(),
                     () -> Component.literal("Registered %s commands".formatted(registeredCount)),
                     false
             );

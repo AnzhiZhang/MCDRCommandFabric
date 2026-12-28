@@ -1,10 +1,12 @@
 package com.zhanganzhi.mcdrcommand.fabric;
 
 import java.util.function.Predicate;
+import java.util.function.Supplier;
 
 import com.mojang.brigadier.arguments.ArgumentType;
 import com.mojang.brigadier.context.CommandContext;
 import net.minecraft.commands.CommandSourceStack;
+import net.minecraft.network.chat.Component;
 //? if >=26.4 {
 import net.fabricmc.fabric.api.permission.v1.PermissionContext;
 import net.fabricmc.fabric.api.permission.v1.PermissionPredicates;
@@ -68,5 +70,12 @@ public class Compat {
         return StringArgument.getString(context, name);
         //?} else {
         /*return StringArgumentType.getString(context, name);*///?}
+    }
+
+    public static void sendSuccess(CommandSourceStack source, Supplier<Component> message, boolean allowLogging) {
+        //? if >=1.20 {
+        source.sendSuccess(message, allowLogging);
+        //?} else {
+        /*source.sendSuccess(message.get(), allowLogging);*///?}
     }
 }
